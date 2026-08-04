@@ -10,6 +10,7 @@
 int main()
 {
     int server_fd, new_socket;
+    int i,j;
     struct sockaddr_in address;
     int addrlen = sizeof(address);
     int n, matrix[MAX][MAX];
@@ -26,34 +27,89 @@ int main()
 
     printf("Waiting for client connection...\n");
 
-    new_socket = accept(server_fd, (struct sockaddr *)&address, (socklen_t *)&addrlen);
+    new_socket = accept(server_fd, (struct sockaddr *)&address,
+                        (socklen_t *)&addrlen);
 
     read(new_socket, &n, sizeof(int));
     read(new_socket, matrix, sizeof(matrix));
 
     int upper = 1, lower = 1, diagonal = 1;
 
-    for (int i = 0; i < n; i++)
+    for(int i = 0; i < n; i++)
     {
-        for (int j = 0; j < n; j++)
+        for(int j = 0; j < n; j++)
         {
-            if (i > j && matrix[i][j] != 0)
+            if(i > j && matrix[i][j] != 0)
                 upper = 0;
 
-            if (i < j && matrix[i][j] != 0)
+            if(i < j && matrix[i][j] != 0)
                 lower = 0;
 
-            if (i != j && matrix[i][j] != 0)
+            if(i != j && matrix[i][j] != 0)
                 diagonal = 0;
         }
     }
 
-    if (diagonal)
+    if(diagonal)
+    {
         strcpy(result, "Diagonal Matrix");
-    else if (upper)
+        printf("\n diagonal matrix:\n");
+        for(i=0;i<n;i++)
+        { 
+          for(j=0;j<n;j++)
+          {
+            if(i==j)
+             {
+               printf("%4d",matrix[i][j]);
+             }
+            else
+              {
+                printf("%4d",0);
+               }
+            }
+            printf("\n");
+          }
+        }
+    else if(upper)
+    {
         strcpy(result, "Upper Triangular Matrix");
-    else if (lower)
+        printf("\nupper triangular matrix:\n");
+         for(i=0;i<n;i++)
+        { 
+          for(j=0;j<n;j++)
+          {
+            if(i<=j)
+             {
+               printf("%4d",matrix[i][j]);
+             }
+            else
+              {
+                printf("%4d",0);
+               }
+            }
+            printf("\n");
+          }
+      }
+    else if(lower)
+    {
         strcpy(result, "Lower Triangular Matrix");
+        printf("\nlower triangular matrix:\n");
+         for(i=0;i<n;i++)
+        { 
+          for(j=0;j<n;j++)
+          {
+            if(i>=j)
+             {
+               printf("%4d",matrix[i][j]);
+             }
+            else
+              {
+                printf("%4d",0);
+               }
+            }
+            printf("\n");
+          }
+      }
     else
         strcpy(result, "Neither Upper nor Lower nor Diagonal");
 
